@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A three-page Power BI report on a bike retailer: sales, profit, customers, countries and product performance.">
+<meta name="description" content="A four-page Power BI report on a bike retailer: sales, profit, customers, countries, product performance and cross-selling.">
 <title>Sales &amp; Products Dashboard · Trieu Le</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -29,14 +29,14 @@
     <a class="back" href="projects.html">← Projects</a>
     <h1>Sales &amp; Products Dashboard</h1>
     <p class="meta">Power BI, DAX · data modelling · ~56K records</p>
-    <p class="lede">How is a bike retailer really doing, where do its sales come from, and which products keep customers coming back? A three-page Power BI report built for managers who want answers in a few clicks.</p>
+    <p class="lede">How is a bike retailer really doing, where do its sales come from, and which products are bought together? A four-page Power BI report built for managers who want answers in a few clicks.</p>
 
 <h2 id="problem">The business problem</h2>
 <p>The company sells bikes, accessories and clothing in four countries. Managers had the raw sales tables but no single place to see how the business was doing. Every question, such as "how did Australia do last quarter?" or "which products sell best?", meant another spreadsheet.</p>
-<p>So the goal was a report that answers the everyday questions on its own: <strong>how big is the business, where is it growing, and which products drive sales and repeat purchases?</strong></p>
+<p>So the goal was a report that answers the everyday questions on its own: <strong>how big is the business, where is it growing, which products drive sales and repeat purchases, and what do customers buy together?</strong></p>
 
 <h2 id="report">Try the report</h2>
-<p>The report is live below. Use the year buttons to filter, switch between Sales, Revenue, Orders and Customers at the top, and move between the three pages with the arrows at the bottom.</p>
+<p>The report is live below. Use the year buttons to filter, switch between Sales, Revenue, Orders and Customers at the top, and move between the four pages with the arrows at the bottom.</p>
 <div class="embed"><iframe title="Sales &amp; Products Dashboard" src="https://app.powerbi.com/view?r=eyJrIjoiNDQ0MTI1OGQtYzJjNC00NGEwLWFmNGUtZjg3YzJiZjU5ZDQ1IiwidCI6ImNiNDg0NDZlLTkwZTYtNGJmMS04MjViLTQwZTQ4ZmNjOWZmNiJ9" loading="lazy" allowfullscreen></iframe></div>
 <p class="note">If the report does not load here, <a href="https://app.powerbi.com/view?r=eyJrIjoiNDQ0MTI1OGQtYzJjNC00NGEwLWFmNGUtZjg3YzJiZjU5ZDQ1IiwidCI6ImNiNDg0NDZlLTkwZTYtNGJmMS04MjViLTQwZTQ4ZmNjOWZmNiJ9" target="_blank" rel="noopener">open it in a new tab</a>.</p>
 
@@ -55,7 +55,8 @@ Revenue = Sales − cost × quantity</code></pre>
 <li><strong>Smart narrative</strong> that writes the key change in plain words, such as the longest growth streak or the biggest monthly jump.</li>
 <li><strong>Month-over-month KPI card</strong> with an up or down arrow for the latest month.</li>
 <li><strong>Maps</strong> by continent and country, and a product table with star ratings and small trend lines for each subcategory.</li>
-<li><strong>Navigation buttons</strong> between the three pages, so it reads like a short story: overview, then customers, then products.</li>
+<li><strong>Cross-sell measures</strong>: attach rates and order value with and without add-ons, a customer segment column by what each person has bought, and a market-basket table (lift and confidence for every pair of subcategories) built as a DAX calculated table.</li>
+<li><strong>Navigation buttons</strong> between the four pages, so it reads like a short story: overview, then customers, then products, then what people buy together.</li>
 </ul>
 
 <h2 id="overall">1. Overall: how big is the business?</h2>
@@ -96,12 +97,40 @@ Revenue = Sales − cost × quantity</code></pre>
 <h3>How sales and units move together</h3>
 <p>A scatter plot of every product shows two clear groups. Bikes sell in the hundreds of units but bring in $0.3M to $1.2M each. Accessories sell in the thousands of units but bring in under $0.1M each. Growing sales means selling more bikes; growing loyalty means selling more accessories.</p>
 
+<h2 id="cross-sell">4. Cross-sell: what do people buy together?</h2>
+<p>The product page shows that accessories bring customers back. This page asks the next question: when someone buys a bike, what else goes in the basket, and which products belong in the same bundle?</p>
+<p class="note">Accessories and clothing only went on sale in July 2016. Counting bike orders from 2015 would make it look as if those buyers ignored add-ons that did not exist yet, so the attach-rate and order-value measures start from July 2016 automatically, whatever the filter.</p>
+<h3>Most bike orders already include an add-on</h3>
+<div class="tw"><table class="spec"><thead><tr><th>Bike type</th><th>With accessories</th><th>With any add-on</th><th>Extra value per order</th></tr></thead><tbody>
+<tr><td>Mountain Bikes</td><td>81%</td><td>89%</td><td>+$17</td></tr>
+<tr><td>Road Bikes</td><td>69%</td><td>85%</td><td>+$64</td></tr>
+<tr><td>Touring Bikes</td><td>72%</td><td>89%</td><td>+$187</td></tr>
+<tr><td><strong>All bike orders</strong></td><td><strong>74%</strong></td><td><strong>88%</strong></td><td><strong>+$118</strong></td></tr>
+</tbody></table></div>
+<p>Of 9,593 bike orders since July 2016, <strong>88%</strong> came with at least one accessory or clothing item. There is little room left to raise that share. The room is in <em>what</em> gets added: an add-on lifts the average bike order by only <strong>$118</strong> (from $1,439 to $1,557, about 8%), because most add-ons are tubes, bottles and caps. Touring buyers add the most; mountain bikers add almost nothing extra.</p>
+<h3>Who spends the most</h3>
+<svg viewBox='0 0 780 332' role='img' aria-label='Average sales per customer by what they have bought' class='chart'><text x='0' y='24' class='bl'>Bikes + Acc. + Clothing</text><rect x='210' y='10' width='420' height='24' rx='3' class='bar2'/><text x='638' y='27' class='bv'>$3,332</text><text x='0' y='70' class='bl'>Bikes + Accessories</text><rect x='210' y='56' width='348' height='24' rx='3' class='bar0'/><text x='566' y='73' class='bv'>$2,762</text><text x='0' y='116' class='bl'>Bikes only</text><rect x='210' y='102' width='297' height='24' rx='3' class='bar0'/><text x='515' y='119' class='bv'>$2,355</text><text x='0' y='162' class='bl'>Bikes + Clothing</text><rect x='210' y='148' width='264' height='24' rx='3' class='bar0'/><text x='482' y='165' class='bv'>$2,098</text><text x='0' y='208' class='bl'>Acc. + Clothing</text><rect x='210' y='194' width='18' height='24' rx='3' class='bar1'/><text x='236' y='211' class='bv'>$139</text><text x='0' y='254' class='bl'>Clothing only</text><rect x='210' y='240' width='11' height='24' rx='3' class='bar1'/><text x='229' y='257' class='bv'>$87</text><text x='0' y='300' class='bl'>Accessories only</text><rect x='210' y='286' width='8' height='24' rx='3' class='bar1'/><text x='226' y='303' class='bv'>$63</text></svg>
+<p>Customers who bought from all three categories spent <strong>$3,332</strong> each, about 40% more than customers who bought only a bike. At the other end, <strong>7,884 customers</strong> have bought accessories, some with clothing, but never a bike. They are the largest group in the data and spend under $140 each. No customer bought accessories first and a bike later, although with only a year of accessory sales that may partly be too little time.</p>
+<h3>Products that belong in the same basket</h3>
+<p>The market-basket table compares how often two subcategories appear in the same order with how often they would if customers picked at random. That ratio is the <strong>lift</strong>: above 1 means the pair goes together more than chance.</p>
+<div class="tw"><table class="spec"><thead><tr><th>Pair</th><th>Orders together</th><th>Share of orders</th><th>Lift</th></tr></thead><tbody>
+<tr><td>Fenders + Mountain Bikes</td><td>881</td><td>45% of fender orders include a mountain bike</td><td>2.7</td></tr>
+<tr><td>Shorts + Jerseys</td><td>313</td><td>33% of shorts orders include a jersey</td><td>2.2</td></tr>
+<tr><td>Hydration Packs + Bottles and Cages</td><td>319</td><td>46% of hydration pack orders include a bottle or cage</td><td>2.1</td></tr>
+<tr><td>Caps + Jerseys</td><td>581</td><td>28% of cap orders include a jersey</td><td>1.9</td></tr>
+<tr><td>Gloves + Helmets</td><td>558</td><td>42% of glove orders include a helmet</td><td>1.4</td></tr>
+</tbody></table></div>
+<p>Only pairs bought together in at least 200 orders are shown, so the ratios are not driven by a handful of sales. The pairs suggest ready-made bundles: a <strong>mountain bike kit</strong> with fenders and a bottle cage, a <strong>kit for long rides</strong> with a hydration pack and bottles, a <strong>clothing set</strong> with jersey, shorts and cap, and <strong>helmet with gloves</strong>.</p>
+<p>The recommendations from this page: since almost every bike buyer already adds something, offer bigger, higher-value bundles at checkout instead of single tubes and bottles; build kits around the strongest pairs; and treat the 7,884 accessory-only customers as the next market for bikes, with trade-in or instalment offers.</p>
+
 <h2 id="takeaways">Takeaways and next steps</h2>
 <ul>
 <li>A field parameter and a few well-chosen measures let one set of pages answer four different questions.</li>
 <li>Sales nearly tripled between early 2015 and mid-2017, with the clearest step up from July 2016.</li>
 <li>The United Kingdom is the obvious market to look into next.</li>
 <li>Bikes make the money, but accessories bring customers back. The two should be sold together.</li>
+<li>88% of bike orders already include an add-on, but it adds only $118. The upside is in bigger, higher-value bundles, built around pairs like fenders with mountain bikes, not in more attachments.</li>
+<li>7,884 customers have bought accessories but never a bike: the clearest group to target next.</li>
 <li>Next, I would add a returns page and a customer cohort view to measure repeat purchases over time rather than as a single rate.</li>
 </ul>
 <a class="btn" href="https://app.powerbi.com/view?r=eyJrIjoiNDQ0MTI1OGQtYzJjNC00NGEwLWFmNGUtZjg3YzJiZjU5ZDQ1IiwidCI6ImNiNDg0NDZlLTkwZTYtNGJmMS04MjViLTQwZTQ4ZmNjOWZmNiJ9" target="_blank" rel="noopener">Open the full report</a>
